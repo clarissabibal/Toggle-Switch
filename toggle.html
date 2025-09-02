@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light/Light Green Mode Toggle</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      transition: background-color 0.3s, color 0.3s;
+      background-color: white;
+      color: black;
+    }
+
+    
+    .toggle-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: lightgreen;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+   
+    #toggleLabel {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="toggle-container">
+    <label class="switch">
+      <input type="checkbox" id="modeToggle">
+      <span class="slider"></span>
+    </label>
+    <div id="toggleLabel">OFF</div>
+  </div>
+
+  <script>
+    
+    class ThemeSwitcher {
+      constructor(toggleId, labelId) {
+        this.toggle = document.getElementById(toggleId);
+        this.label = document.getElementById(labelId);
+        this.init();
+      }
+
+      init() {
+        this.toggle.addEventListener("change", () => this.switchMode());
+      }
+
+      switchMode() {
+        if (this.toggle.checked) {
+          this.setGreenMode();
+        } else {
+          this.setLightMode();
+        }
+      }
+
+      setLightMode() {
+        document.body.style.backgroundColor = "white";
+        document.body.style.color = "black";
+        this.label.textContent = "OFF";
+      }
+
+      setGreenMode() {
+        document.body.style.backgroundColor = "lightgreen";
+        document.body.style.color = "black";
+        this.label.textContent = "ON";
+      }
+    }
+
+    
+    const theme = new ThemeSwitcher("modeToggle", "toggleLabel");
+  </script>
+</body>
+</html>
